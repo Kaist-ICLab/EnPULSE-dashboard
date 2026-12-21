@@ -101,7 +101,6 @@ const serializeSavedConfig = (state: CampaignConfigEditState): string =>
       state.campaignDescription,
       state.campaignStartTime,
       state.campaignEndTime,
-      state.campaignPassword,
       state.tables,
       state.surveys,
       state.campaign_trigger,

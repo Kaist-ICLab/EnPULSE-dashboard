@@ -24,7 +24,7 @@ const ConfirmPage: React.FC = () => {
 
   // An empty wizard here means the page was reached by browser Back after saving,
   // a refresh, or a typed URL. Send the user to step 1 instead of offering to
-  // create an unnamed campaign with no password (which phones cannot join).
+  // create an unnamed campaign.
   const isPristine = campaignName.trim().length === 0;
   useEffect(() => {
     if (isPristine && !isSaved) router.replace("/create/general");

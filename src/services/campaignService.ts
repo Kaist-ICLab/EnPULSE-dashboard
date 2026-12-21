@@ -119,7 +119,6 @@ export const getCampaignInfo = async (campaignId: number): Promise<FetchedCampai
 
 export const upsertCampaign = async (
   campaign: Campaign,
-  passwordHash: string | null,
   insertChildTables: boolean = true,
 ): Promise<number> => {
   if (campaign.id === -1) delete campaign.id;
@@ -142,18 +141,6 @@ export const upsertCampaign = async (
 
   if (error) throw new Error(error.message);
   const campaignId = data[0].id;
-
-  if (passwordHash) {
-    const { error: credentialTableError } = await supabase.from("campaign_credentials").upsert(
-      {
-        campaign_id: campaignId,
-        password_hash: passwordHash,
-      },
-      { onConflict: "campaign_id" },
-    );
-
-    if (credentialTableError) throw new Error(credentialTableError.message);
-  }
 
   if (insertChildTables) {
     campaignTable.forEach((ct) => {

@@ -49,7 +49,6 @@ export type ImportedCampaignConfig = Omit<ExportedCampaignConfig, "campaign_trig
 
 export type CampaignConfigEditState = ExportedCampaignConfig & {
   campaignId: number;
-  campaignPassword: string;
   campaignName: string;
   campaignDescription: string;
   campaignStartTime: string;
@@ -64,7 +63,6 @@ export type CampaignConfigEditActions = {
   // Campaign basic information
   setCampaignName: (name: string) => void;
   setCampaignDescription: (description: string) => void;
-  setCampaignPassword: (password: string) => void;
   setCampaignStartTime: (startTime: string) => void;
   setCampaignEndTime: (endTime: string) => void;
 
@@ -177,8 +175,7 @@ export type CampaignConfigEditActions = {
   /**
    * Replace the edit state with a freshly fetched campaign, e.g. after a save, so
    * newly inserted rows carry their database ids and are not inserted again on the
-   * next save. Keeps the question clipboard. The password field is cleared: it has
-   * been saved, and an empty field means "keep the current password".
+   * next save. Keeps the question clipboard.
    */
   resetFromCampaign: (campaign: FetchedCampaign) => void;
 };
@@ -328,7 +325,6 @@ function getDefaultState(): CampaignConfigEditState {
     campaignId: -1,
     campaignName: "",
     campaignDescription: "",
-    campaignPassword: "",
     // Rounded to the minute so the server- and client-rendered wizard agree (hydration).
     campaignStartTime: dayjs().startOf("minute").format(DATE_FORMAT),
     // 30 days rather than 1: a campaign is often created ahead of when participants
@@ -352,7 +348,6 @@ export function getStateFromCampaign(campaign: FetchedCampaign): CampaignConfigE
     campaignDescription: campaign.description,
     campaignStartTime: campaign.start_time,
     campaignEndTime: campaign.end_time,
-    campaignPassword: "",
     tables: campaign.campaign_table,
     surveys: campaign.survey,
     campaign_trigger: campaign.campaign_trigger,
@@ -388,12 +383,6 @@ export const createCampaignConfigEditStore = (campaign?: FetchedCampaign) => {
         setCampaignDescription: (description: string) => {
           set((state) => {
             state.campaignDescription = description;
-          });
-        },
-
-        setCampaignPassword: (password: string) => {
-          set((state) => {
-            state.campaignPassword = password;
           });
         },
 

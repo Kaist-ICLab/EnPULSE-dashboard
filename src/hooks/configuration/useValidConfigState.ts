@@ -13,9 +13,7 @@ import {
 
 export function useValidConfigState() {
   const {
-    campaignId,
     campaignName,
-    campaignPassword,
     campaignStartTime,
     campaignEndTime,
     tables,
@@ -24,20 +22,14 @@ export function useValidConfigState() {
     webapps,
   } = useCampaignConfigEdit((state) => state);
 
-  // A new campaign needs a password so participants can join. For an existing one,
-  // an empty field means "keep the current password" (the save only writes
-  // credentials when a password is entered).
   const infoIssue = useMemo(() => {
     if (campaignName.trim().length === 0) return "Enter a campaign name.";
-    if (campaignId === -1 && campaignPassword.length === 0) {
-      return "Set a password. Participants enter it to join the campaign.";
-    }
     const start = dayjs(campaignStartTime);
     const end = dayjs(campaignEndTime);
     if (!start.isValid() || !end.isValid()) return "Set both a start time and an end time for the campaign.";
     if (!end.isAfter(start)) return "The campaign end time must be after its start time.";
     return null;
-  }, [campaignId, campaignName, campaignPassword, campaignStartTime, campaignEndTime]);
+  }, [campaignName, campaignStartTime, campaignEndTime]);
   const isInfoValid = infoIssue === null;
 
   // A campaign with no timing_sensor row is fine (no schedules configured yet). If one

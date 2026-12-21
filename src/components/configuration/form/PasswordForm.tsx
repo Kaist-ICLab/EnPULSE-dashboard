@@ -5,7 +5,7 @@ const PasswordForm: React.FC<{
   setPassword: (password: string) => void;
   placeholder?: string;
   id?: string;
-}> = ({ password, setPassword, placeholder, id = "campaignPassword" }) => {
+}> = ({ password, setPassword, placeholder, id = "password" }) => {
   const [showPassword, setShowPassword] = useState(false);
   return (
     <div className="relative w-full rounded-lg border border-gray-300 bg-gray-50">
