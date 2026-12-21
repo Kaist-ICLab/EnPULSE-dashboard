@@ -124,18 +124,6 @@ const bluetoothScanSensor: TemplateCampaignTable = {
   ],
 };
 
-const callLogSensor: TemplateCampaignTable = {
-  name: "call_log_sensor",
-  display_name: "Call Log",
-  description: "Call log sensor",
-  allowed_device_type: [DeviceType.Phone],
-  campaign_table_field: [
-    { name: "number", field_role: "data", field_type: "categorical" },
-    { name: "type", field_role: "data", field_type: "numerical" },
-    { name: "duration", field_role: "data", field_type: "numerical" },
-  ],
-};
-
 const connectivitySensor: TemplateCampaignTable = {
   name: "connectivity_sensor",
   display_name: "Connectivity",
@@ -289,33 +277,6 @@ const mediaSensor: TemplateCampaignTable = {
   ],
 };
 
-const messageLogSensor: TemplateCampaignTable = {
-  name: "message_log_sensor",
-  display_name: "Message Log",
-  description: "Message log sensor",
-  allowed_device_type: [DeviceType.Phone],
-  campaign_table_field: [
-    { name: "number", field_role: "data", field_type: "categorical" },
-    { name: "message_type", field_role: "data", field_type: "categorical" },
-    { name: "contact_type", field_role: "data", field_type: "categorical" },
-  ],
-};
-
-const notificationSensor: TemplateCampaignTable = {
-  name: "notification_sensor",
-  display_name: "Notification",
-  description: "Notification sensor",
-  allowed_device_type: [DeviceType.Phone],
-  campaign_table_field: [
-    { name: "title", field_role: "data", field_type: "text" },
-    { name: "text", field_role: "data", field_type: "text" },
-    { name: "category", field_role: "data", field_type: "categorical" },
-    { name: "event_type", field_role: "data", field_type: "categorical" },
-    { name: "package_name", field_role: "data", field_type: "text" },
-    { name: "visibility", field_role: "data", field_type: "categorical" },
-  ],
-};
-
 const ppgSensor: TemplateCampaignTable = {
   name: "ppg_sensor",
   display_name: "PPG",
@@ -374,19 +335,6 @@ const stepSensor: TemplateCampaignTable = {
   campaign_table_field: [
     { name: "steps", field_role: "data", field_type: "numerical" },
     { name: "duration", field_role: "data", field_type: "numerical" },
-  ],
-};
-
-const userInteractionSensor: TemplateCampaignTable = {
-  name: "user_interaction_sensor",
-  display_name: "User Interaction",
-  description: "User interaction sensor",
-  allowed_device_type: [DeviceType.Phone],
-  campaign_table_field: [
-    { name: "class_name", field_role: "data", field_type: "text" },
-    { name: "package_name", field_role: "data", field_type: "text" },
-    { name: "text", field_role: "data", field_type: "text" },
-    { name: "event_type", field_role: "data", field_type: "categorical" },
   ],
 };
 
@@ -489,7 +437,6 @@ const TEMPLATE_TABLES: readonly TemplateCampaignTable[] = [
   appUsageLogSensor,
   batterySensor,
   bluetoothScanSensor,
-  callLogSensor,
   connectivitySensor,
   dataTrafficSensor,
   deviceModeSensor,
@@ -499,14 +446,11 @@ const TEMPLATE_TABLES: readonly TemplateCampaignTable[] = [
   imuSensor,
   locationSensor,
   mediaSensor,
-  messageLogSensor,
-  notificationSensor,
   ppgSensor,
   screenSensor,
   skinTemperatureSensor,
   stepSensor,
   stressSensor,
-  userInteractionSensor,
   wifiScanSensor,
   vadSensor,
   sleepSensor,
