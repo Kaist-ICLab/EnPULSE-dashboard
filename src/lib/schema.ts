@@ -738,6 +738,51 @@ export type Database = {
           },
         ]
       }
+      cold_storage_file: {
+        Row: {
+          byte_size: number
+          columns: string
+          first_local_id: number
+          format: string
+          last_local_id: number
+          max_timestamp: string
+          min_timestamp: string
+          path: string
+          row_count: number
+          sensor: string
+          uploaded_at: string
+          uuid: string
+        }
+        Insert: {
+          byte_size: number
+          columns: string
+          first_local_id: number
+          format: string
+          last_local_id: number
+          max_timestamp: string
+          min_timestamp: string
+          path: string
+          row_count: number
+          sensor: string
+          uploaded_at?: string
+          uuid: string
+        }
+        Update: {
+          byte_size?: number
+          columns?: string
+          first_local_id?: number
+          format?: string
+          last_local_id?: number
+          max_timestamp?: string
+          min_timestamp?: string
+          path?: string
+          row_count?: number
+          sensor?: string
+          uploaded_at?: string
+          uuid?: string
+        }
+        Relationships: []
+      }
       connectivity_sensor: {
         Row: {
           created_at: string | null

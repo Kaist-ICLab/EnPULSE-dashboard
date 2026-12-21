@@ -7,9 +7,14 @@ import { Card, Checkbox, Spinner } from "flowbite-react";
 import { useMemo, useState } from "react";
 import { useCampaignStore } from "@/providers/CampaignStoreProvider";
 import { DATABASE_TIMEZONE } from "@/utils/databaseTimezone";
+import IconButton from "../common/IconButton";
 
 const DOWNLOAD_LIST_CHUNK = 200;
-import IconButton from "../common/IconButton";
+
+const formatTime = (time: Date) => dayjs(time).tz(DATABASE_TIMEZONE).format("YYYY-MM-DD HH:mm");
+
+const formatBytes = (bytes: number) =>
+  bytes >= 1024 * 1024 ? `${(bytes / 1024 / 1024).toFixed(1)} MB` : `${Math.max(1, Math.round(bytes / 1024))} KB`;
 
 export const DownloadTable = () => {
   const { downloadListStatus } = useDownloadState();
@@ -75,7 +80,7 @@ const DownloadTableContent: React.FC<{
     () => new Map(Array.from(campaignTables.values()).map((t) => [t.name, t.display_name])),
     [campaignTables],
   );
-  // Participants x days x sensors can reach thousands of rows; render them in chunks
+  // Participants x sensors x files can reach thousands of rows; render them in chunks
   // instead of all at once so toggling a checkbox stays responsive.
   const [visibleCount, setVisibleCount] = useState(DOWNLOAD_LIST_CHUNK);
 
@@ -127,14 +132,16 @@ const DownloadTableContent: React.FC<{
                 </th>
                 <th className="px-3 py-2 text-left font-medium text-gray-700">PID</th>
                 <th className="px-3 py-2 text-left font-medium text-gray-700">Sensor table</th>
-                <th className="px-3 py-2 text-left font-medium text-gray-700">Date</th>
+                <th className="px-3 py-2 text-left font-medium text-gray-700">Start</th>
+                <th className="px-3 py-2 text-left font-medium text-gray-700">End</th>
                 <th className="px-3 py-2 text-left font-medium text-gray-700">Rows</th>
+                <th className="px-3 py-2 text-left font-medium text-gray-700">Size</th>
                 <th className="px-3 py-2 text-left font-medium text-gray-700"></th>
               </tr>
             </thead>
             <tbody className="divide-y divide-gray-200 bg-white">
               {downloadList.slice(0, visibleCount).map((row, idx) => (
-                <tr key={idx} onClick={() => toggleDownloadListItemChecked(idx)}>
+                <tr key={row.path} onClick={() => toggleDownloadListItemChecked(idx)}>
                   <td className="flex items-center justify-center px-2 py-2.5">
                     <Checkbox
                       checked={row.isChecked}
@@ -147,8 +154,10 @@ const DownloadTableContent: React.FC<{
                   </td>
                   <td className="px-3 py-2 font-mono text-xs text-gray-900">P{row.pid}</td>
                   <td className="px-3 py-2 text-gray-900">{displayNames.get(row.table) ?? row.table}</td>
-                  <td className="px-3 py-2 text-gray-900">{dayjs(row.date).format("YYYY-MM-DD")}</td>
-                  <td className="px-3 py-2 text-gray-900">{row.count}</td>
+                  <td className="px-3 py-2 whitespace-nowrap text-gray-900">{formatTime(row.startTime)}</td>
+                  <td className="px-3 py-2 whitespace-nowrap text-gray-900">{formatTime(row.endTime)}</td>
+                  <td className="px-3 py-2 text-gray-900">{row.count.toLocaleString()}</td>
+                  <td className="px-3 py-2 whitespace-nowrap text-gray-900">{formatBytes(row.byteSize)}</td>
                   <td className="px-3 py-2">
                     {row.count > 0 && (
                       <div className="flex items-center gap-2">
@@ -191,10 +200,6 @@ const DownloadTableContent: React.FC<{
             {downloadList.length - visibleCount} not shown)
           </button>
         )}
-        <p className="mt-2 text-xs text-gray-500">
-          Dates are calendar days in the database time zone ({DATABASE_TIMEZONE}). CSV timestamps include their UTC
-          offset.
-        </p>
       </div>
     );
   }
