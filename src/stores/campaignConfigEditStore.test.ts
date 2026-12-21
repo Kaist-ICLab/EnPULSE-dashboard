@@ -1,5 +1,6 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { createCampaignConfigEditStore } from "./campaignConfigEditStore";
+import { DeviceType } from "@/types/survey";
 
 const createWithQuestion = () => {
   const store = createCampaignConfigEditStore();
@@ -80,5 +81,36 @@ describe("undo", () => {
 
     store.temporal.getState().undo();
     expect(questions(store)[0].question).toBe("Question 1");
+  });
+});
+
+describe("sensor device types", () => {
+  const createWithLocation = () => {
+    const store = createCampaignConfigEditStore();
+    store.getState().addTable({
+      campaign_id: 1,
+      name: "location_sensor",
+      display_name: "Location",
+      daily_count_max: 0,
+      device_type: [DeviceType.Phone],
+      campaign_table_field: [],
+    });
+    return store;
+  };
+  const deviceTypes = (store: ReturnType<typeof createWithLocation>) => store.getState().tables[0].device_type;
+
+  it("adds and removes devices", () => {
+    const store = createWithLocation();
+    store.getState().setTableDeviceTypes(0, [DeviceType.Watch, DeviceType.Phone]);
+    expect(deviceTypes(store)).toEqual([DeviceType.Phone, DeviceType.Watch]);
+
+    store.getState().setTableDeviceTypes(0, [DeviceType.Watch]);
+    expect(deviceTypes(store)).toEqual([DeviceType.Watch]);
+  });
+
+  it("keeps at least one device", () => {
+    const store = createWithLocation();
+    store.getState().setTableDeviceTypes(0, []);
+    expect(deviceTypes(store)).toEqual([DeviceType.Phone]);
   });
 });

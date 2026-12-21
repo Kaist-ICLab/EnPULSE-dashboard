@@ -6,11 +6,19 @@ import TimingScheduleForm from "./TimingScheduleForm";
 import IconButton from "@/components/common/IconButton";
 import SwitchingTextInput from "@/components/common/SwitchingTextInput";
 import { TIMING_SENSOR_TABLE_NAME } from "@/types/timingSchedule";
+import DeviceTypeSelector from "../DeviceTypeSelector";
+import { getTemplateAllowedDeviceTypes } from "@/hooks/configuration/useTemplateTable";
 import { useEffect, useRef, useState } from "react";
 
 export default function PassiveSensingForm() {
-  const { tables, removeTable, updateTableName, updateTableDisplayName, updateTableDescription } =
-    useCampaignConfigEdit((state) => state);
+  const {
+    tables,
+    removeTable,
+    updateTableName,
+    updateTableDisplayName,
+    updateTableDescription,
+    setTableDeviceTypes,
+  } = useCampaignConfigEdit((state) => state);
 
   const cardRefs = useRef<(HTMLDivElement | HTMLAnchorElement | null)[]>([]);
   const [activeIndex, setActiveIndex] = useState(0);
@@ -123,6 +131,20 @@ export default function PassiveSensingForm() {
                     onChange={(value) => updateTableDescription(tableIndex, value)}
                   />
                 </div>
+                {/* Only offer a choice when the sensor can be collected from more than one device. */}
+                {(() => {
+                  const allowedDeviceTypes = table.is_custom ? undefined : getTemplateAllowedDeviceTypes(table.name);
+                  if (!allowedDeviceTypes || allowedDeviceTypes.length <= 1) return null;
+                  return (
+                    <div className="mt-2">
+                      <DeviceTypeSelector
+                        allowedDeviceTypes={allowedDeviceTypes}
+                        deviceTypes={table.device_type ?? []}
+                        onChange={(deviceTypes) => setTableDeviceTypes(tableIndex, deviceTypes)}
+                      />
+                    </div>
+                  );
+                })()}
               </div>
               {table.name === TIMING_SENSOR_TABLE_NAME ? (
                 <TimingScheduleForm />

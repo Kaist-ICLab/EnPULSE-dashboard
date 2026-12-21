@@ -70,6 +70,7 @@ export type CampaignConfigEditActions = {
 
   // Passive sensing
   setDailyCountMax: (index: number, value: number) => void;
+  setTableDeviceTypes: (index: number, deviceTypes: DeviceType[]) => void;
   addTable: (table: CampaignTable) => void;
   removeTable: (index: number) => void;
   updateTableName: (index: number, name: string) => void;
@@ -415,6 +416,14 @@ export const createCampaignConfigEditStore = (campaign?: FetchedCampaign) => {
         setDailyCountMax: (index: number, value: number) => {
           set((state) => {
             state.tables[index].daily_count_max = value;
+          });
+        },
+
+        setTableDeviceTypes: (index: number, deviceTypes: DeviceType[]) => {
+          // A sensor must be collected from at least one device.
+          if (deviceTypes.length === 0) return;
+          set((state) => {
+            state.tables[index].device_type = [...new Set(deviceTypes)].sort((a, b) => a - b);
           });
         },
 
