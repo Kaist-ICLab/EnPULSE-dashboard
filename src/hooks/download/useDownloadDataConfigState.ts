@@ -1,5 +1,5 @@
 import { useCampaignStore } from "@/providers/CampaignStoreProvider";
-import { getDownloadRowCount } from "@/services/downloadService";
+import { listColdStorageFiles } from "@/services/downloadService";
 import { notify } from "@/utils/notify";
 import dayjs from "dayjs";
 import { useCallback, useEffect, useMemo, useState } from "react";
@@ -35,18 +35,23 @@ export default function useDownloadDataConfigState() {
     setDownloadList([]);
     setDownloadListStatus("loading");
     try {
-      const rowCounts = await getDownloadRowCount(selectedParticipantIds, startDate, endDate, tables);
-      setDownloadList(
-        rowCounts.map((row) => ({
-          isChecked: false,
-          downloadStatus: null,
-          table: row.table,
-          uuid: row.uuid,
-          pid: campaignParticipants.get(row.uuid)?.pid ?? 0,
-          date: row.date,
-          count: row.count,
-        })),
+      const files = await listColdStorageFiles(selectedParticipantIds, startDate, endDate, tables);
+      const rows = files.map((file) => ({
+        isChecked: false,
+        downloadStatus: null,
+        path: file.path,
+        table: file.sensor,
+        uuid: file.uuid,
+        pid: campaignParticipants.get(file.uuid)?.pid ?? 0,
+        startTime: new Date(file.min_timestamp),
+        endTime: new Date(file.max_timestamp),
+        count: file.row_count,
+        byteSize: file.byte_size,
+      }));
+      rows.sort(
+        (a, b) => a.pid - b.pid || a.table.localeCompare(b.table) || a.startTime.getTime() - b.startTime.getTime(),
       );
+      setDownloadList(rows);
       setDownloadListStatus("ok");
     } catch (error) {
       notify.error("Failed to load download list", error instanceof Error ? error.message : "Unknown error");

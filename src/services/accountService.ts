@@ -24,8 +24,8 @@ export const getAuthAccountInfo = async (): Promise<Map<string, AuthAccountInfo>
 /**
  * Create an email/password account that is already in the campaign, and return its PID.
  *
- * The participant signs in to the app with it and lands in the campaign without entering
- * the campaign password: the app skips onboarding when the profile has a campaign_id. The
+ * The participant signs in to the app with it and lands in the campaign directly: the app
+ * skips onboarding when the profile has a campaign_id. The
  * account is created already confirmed, so the address does not need a working inbox.
  *
  * The join goes through join_campaign_with_pid, as the join-campaign edge function does, so

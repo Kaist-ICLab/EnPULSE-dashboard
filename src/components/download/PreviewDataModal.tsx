@@ -2,6 +2,7 @@ import { DownloadFileRow } from "@/types/download";
 import { ResponseStatus } from "@/types/response";
 import dayjs from "dayjs";
 import { Spinner } from "flowbite-react";
+import { DATABASE_TIMEZONE } from "@/utils/databaseTimezone";
 import { Modal } from "../common/Modal";
 
 const PreviewDataModal: React.FC<{
@@ -22,7 +23,7 @@ const PreviewDataModal: React.FC<{
   return (
     <Modal
       onClose={onClose}
-      title={`Preview: ${selectedRow?.table} / ${selectedRow?.uuid} / ${dayjs(selectedRow?.date).format("YYYY-MM-DD")}`}
+      title={`Preview: ${selectedRow?.table} / P${selectedRow?.pid} / ${dayjs(selectedRow?.startTime).tz(DATABASE_TIMEZONE).format("YYYY-MM-DD HH:mm")}`}
       className="max-h-[80vh] w-full max-w-6xl"
     >
       <div className="flex-1 overflow-auto p-4">

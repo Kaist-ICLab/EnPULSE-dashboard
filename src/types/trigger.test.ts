@@ -204,7 +204,7 @@ describe("getTriggerIssue", () => {
   });
 
   it("flags a sensor the campaign doesn't collect", () => {
-    const gesture: TriggerCondition = { type: "detection", sensor: "gesture", value: "Alarm Clock" };
+    const gesture: TriggerCondition = { type: "detection", sensor: "gesture", value: "Clapping" };
     expect(issue([{ kind: "ema", surveyIndex: 0, minIntervalMillis: 0 }], gesture)).toContain("doesn't collect");
   });
 

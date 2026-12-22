@@ -8,7 +8,6 @@ import {
 } from "@/services/campaignService";
 import { useCallback, useRef, useState } from "react";
 import { Campaign } from "@/types/campaign";
-import bcryptjs from "bcryptjs";
 import { useTemporalStore } from "../useTemporalStore";
 import { notify } from "@/utils/notify";
 
@@ -19,7 +18,6 @@ export function useUpdateCampaign(onSuccess: (id: number) => void | Promise<void
     campaignDescription,
     campaignStartTime,
     campaignEndTime,
-    campaignPassword,
     tables,
     surveys,
     campaign_trigger,
@@ -62,10 +60,8 @@ export function useUpdateCampaign(onSuccess: (id: number) => void | Promise<void
           campaign_webapp: webapps,
         };
 
-        const hash = campaignPassword.length > 0 ? await bcryptjs.hash(campaignPassword, 10) : null;
-
         await deleteRemovedTables(removedEntries);
-        upsertedCampaignId = await upsertCampaign(campaign, hash);
+        upsertedCampaignId = await upsertCampaign(campaign);
         await deleteEntries(removedEntries);
         await revalidateCampaigns();
       } catch (error) {
@@ -92,7 +88,6 @@ export function useUpdateCampaign(onSuccess: (id: number) => void | Promise<void
     campaignDescription,
     campaignStartTime,
     campaignEndTime,
-    campaignPassword,
     tables,
     surveys,
     campaign_trigger,

@@ -1,5 +1,5 @@
 export const VALIDATION_MESSAGES = {
-  INFO_INVALID: "General settings are missing a campaign name, or a password for a new campaign.",
+  INFO_INVALID: "General settings are missing a campaign name.",
   PASSIVE_SENSING_INVALID: "A timing schedule under Passive Sensing is incomplete.",
   ACTIVE_SENSING_INVALID: "Active sensing configuration is invalid.",
   WEBAPP_INVALID: "A web app is missing an icon.",

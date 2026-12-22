@@ -3,7 +3,6 @@ import { Card, TextInput } from "flowbite-react";
 import { useEffect } from "react";
 import { useCampaignConfigEdit } from "@/providers/CampaignConfigEditStoreProvider";
 import useCampaignNameState, { CampaignNameStatus } from "@/hooks/configuration/useCampaignNameState";
-import PasswordForm from "./PasswordForm";
 
 const nameStatusDisplay: Record<CampaignNameStatus, { text: string; className: string } | null> = {
   empty: null,
@@ -16,9 +15,7 @@ const nameStatusDisplay: Record<CampaignNameStatus, { text: string; className: s
 const CampaignInfoForm: React.FC<{
   onNameStatusChange?: (status: CampaignNameStatus) => void;
 }> = ({ onNameStatusChange }) => {
-  const { campaignId, campaignDescription, setCampaignDescription, campaignPassword, setCampaignPassword } =
-    useCampaignConfigEdit((state) => state);
-  const isExistingCampaign = campaignId !== -1;
+  const { campaignDescription, setCampaignDescription } = useCampaignConfigEdit((state) => state);
   const { campaignName, setCampaignName, status } = useCampaignNameState();
   const statusDisplay = nameStatusDisplay[status];
 
@@ -61,21 +58,6 @@ const CampaignInfoForm: React.FC<{
           className="grow"
         />
       </div>
-      <div className="flex items-center gap-2">
-        <label htmlFor="campaignPassword" className="block text-sm font-medium text-gray-900">
-          Password
-        </label>
-        <PasswordForm
-          password={campaignPassword}
-          setPassword={setCampaignPassword}
-          placeholder={isExistingCampaign ? "Leave empty to keep the current password" : undefined}
-        />
-      </div>
-      {/* Shown inline rather than in a hover-only tooltip, so it is visible on touch screens. */}
-      <p className="-mt-2 text-xs text-gray-500">
-        Participants enter this password to join the campaign.
-        {isExistingCampaign && " Leave it empty to keep the current one; a new password applies to new joins."}
-      </p>
     </Card>
   );
 };

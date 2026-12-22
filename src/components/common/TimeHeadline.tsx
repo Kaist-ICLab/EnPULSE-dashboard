@@ -21,7 +21,7 @@ const TimeHeadline: React.FC = () => {
       <div className="w-full bg-blue-700 py-1 text-center text-white">
         <span className="mr-3 font-bold">Campaign has ended</span>
         <Link href={`/campaigns/${campaign.id}/settings/general`} className="underline">
-          Extend study
+          Extend or remove campaign
         </Link>
       </div>
     );
